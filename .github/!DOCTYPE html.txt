@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم الذوق الملكي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Amiri', serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a1a;
+            color: #f4f4f4;
+            direction: rtl;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background: #ffd700;
+            color: #1a1a1a;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            background: #e6c200;
+        }
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: #2a2a2a;
+        }
+        .about h2 {
+            text-align: center;
+            color: #ffd700;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .about p {
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        /* Menu Section */
+        .menu {
+            padding: 80px 0;
+            background: #1a1a1a;
+        }
+        .menu h2 {
+            text-align: center;
+            color: #ffd700;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+        .menu-category {
+            margin-bottom: 60px;
+        }
+        .menu-category h3 {
+            color: #ffd700;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .menu-item {
+            background: #2a2a2a;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .menu-item-content {
+            padding: 20px;
+            text-align: center;
+        }
+        .menu-item h4 {
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        .menu-item p {
+            margin-bottom: 10px;
+        }
+        .menu-item .price {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        /* Gallery Section */
+        .gallery {
+            padding: 80px 0;
+            background: #2a2a2a;
+        }
+        .gallery h2 {
+            text-align: center;
+            color: #ffd700;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: #1a1a1a;
+        }
+        .contact h2 {
+            text-align: center;
+            color: #ffd700;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .contact-item {
+            text-align: center;
+            margin: 20px;
+        }
+        .contact-item i {
+            color: #ffd700;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        /* Footer */
+        .footer {
+            background: #0f0f0f;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .social-icons {
+            margin-bottom: 20px;
+        }
+        .social-icons a {
+            color: #ffd700;
+            font-size: 2rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        .social-icons a:hover {
+            color: #e6c200;
+        }
+        .footer p {
+            margin: 0;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            .contact-info {
+                flex-direction: column;
+            }
+        }
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>أهلاً بكم في مطعم الذوق الملكي</h1>
+            <p>تجربة طعام لا تُنسى</p>
+            <a href="#menu" class="btn">اطلب الآن</a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>من نحن</h2>
+            <p>مطعم الذوق الملكي يقدم أطباق شرقية ومشويات عالية الجودة بأكثر من 10 سنوات من الخبرة. نحن نضمن لك تجربة طعام فاخرة ومميزة في أجواء راقية.</p>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <h2>القائمة</h2>
+            
+            <div class="menu-category">
+                <h3>المشويات</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1551782450-17144efb5723?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="كباب مشوي">
+                        <div class="menu-item-content">
+                            <h4>كباب مشوي</h4>
+                            <p>كباب طري مشوي على الفحم مع توابل مميزة.</p>
+                            <p class="price">120 جنيه</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="كفتة مشوية">
+                        <div class="menu-item-content">
+                            <h4>كفتة مشوية</h4>
+                            <p>كفتة طازجة مشوية مع خضار مشوي.</p>
+                            <p class="price">110 جنيه</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="شيش طاووق">
+                        <div class="menu-item-content">
+                            <h4>شيش طاووق</h4>
+                            <p>دجاج مشوي على سيخ مع صلصة خاصة.</p>
+                            <p class="price">100 جنيه</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-category">
+                <h3>المقبلات</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="حمص">
+                        <div class="menu-item-content">
+                            <h4>حمص</h4>
+                            <p>حمص طازج مع زيت زيتون وزعتر.</p>
+                            <p class="price">40 جنيه</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1541599468348-e96984315621?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="بابا غنوج">
+                        <div class="menu-item-content">
+                            <h4>بابا غنوج</h4>
+                            <p>باذنجان مشوي مع طحينة وتوابل.</p>
+                            <p class="price">45 جنيه</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="بطاطس مقلية">
+                        <div class="menu-item-content">
+                            <h4>بطاطس مقلية</h4>
+                            <p>بطاطس مقلية ذهبية مع ملح وتوابل.</p>
+                            <p class="price">35 جنيه</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-category">
+                <h3>المشروبات</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1559839914-17aae19cec71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="مياه معدنية">
+                        <div class="menu-item-content">
+                            <h4>مياه معدنية</h4>
+                            <p>مياه نقية معدنية باردة.</p>
+                            <p class="price">15 جنيه</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1581006852262-e4307cf6283a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="بيبسي">
+                        <div class="menu-item-content">
+                            <h4>بيبسي</h4>
+                            <p>مشروب غازي منعش.</p>
+                            <p class="price">20 جنيه</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="عصير مانجو">
+                        <div class="menu-item-content">
+                            <h4>عصير مانجو</h4>
+                            <p>عصير مانجو طازج وطبيعي.</p>
+                            <p class="price">30 جنيه</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2>المعرض</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="طعام 1"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551782450-17144efb5723?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="طعام 2"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="طعام 3"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="طعام 4"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="طعام 5"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1541599468348-e96984315621?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="طعام 6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>تواصل معنا</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>العنوان: القاهرة، مصر</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <p>الهاتف: 01000000000</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <p>ساعات العمل: يومياً من 12 ظهراً إلى 12 منتصف الليل</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2026 Royal Taste Restaurant</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for the "Order Now" button
+        document.querySelector('.btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('#menu').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
